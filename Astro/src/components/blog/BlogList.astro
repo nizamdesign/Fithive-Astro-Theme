@@ -1,0 +1,24 @@
+---
+import BlogCard from './BlogCard.astro';
+import type { BlogPost } from '../../lib/strapi';
+
+interface Props {
+  posts: BlogPost[];
+  /** "blog" for the About page and related posts, "all-blog" for the Blog page grid. */
+  variant?: 'blog' | 'all-blog';
+}
+
+const { posts, variant = 'blog' } = Astro.props;
+---
+
+<div class={`${variant}-cms-list-wrap w-dyn-list`}>
+  {posts.length > 0 ? (
+    <div role="list" class={`${variant}-cms-list w-dyn-items`}>
+      {posts.map((post) => <BlogCard post={post} itemClass={`${variant}-cms-list-item`} />)}
+    </div>
+  ) : (
+    <div class="w-dyn-empty">
+      <div>No items found.</div>
+    </div>
+  )}
+</div>

@@ -1,0 +1,34 @@
+---
+import BlogList from '../../blog/BlogList.astro';
+import type { BlogPost } from '../../../lib/strapi';
+
+interface Props {
+  posts: BlogPost[];
+}
+
+const { posts } = Astro.props;
+---
+
+<section class="blog-main-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="blog-main-content">
+      <div class="section-header-block flex-verticle-center">
+        <div class="header-block width-1180px">
+          <h1 class="display-header">Stay Inspired. Stay Informed. Stay Fit.</h1>
+        </div>
+        <div data-w-id="6e769623-d635-f8cf-eea3-bdd6cec56210" style="-webkit-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="summery-block top-16px">
+          <p class="body-text-default">Explore expert tips, fitness trends, and real success stories from the FitHive community.</p>
+        </div>
+      </div>
+      <div data-w-id="1921feb1-8035-d349-ee98-f8a593456521" style="-webkit-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="blog-main-image-block"><img class="blog-main-image" src="/images/Blog-Main-Image.webp" alt="Blog Main Image" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1.2, 1.2, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1.2, 1.2, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1.2, 1.2, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1.2, 1.2, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" sizes="(max-width: 767px) 100vw, (max-width: 991px) 727.96875px, 939.984375px" data-w-id="ca9df04c-5bc6-d574-248b-1c56970ec64d" loading="lazy" srcset="/images/Frame-2147224980-1-p-500.webp 500w, /images/Frame-2147224980-1-p-800.webp 800w, /images/Frame-2147224980-1-p-1080.webp 1080w, /images/Frame-2147224980-1-p-1600.webp 1600w, /images/Blog-Main-Image.webp 1720w"></div>
+      <div class="all-blogs">
+        <div class="section-header-block flex-verticle-center">
+          <div class="header-block width-1180px">
+            <h2 class="section-header">Take A Look At Our Latest Resources &amp; Update!</h2>
+          </div>
+        </div>
+        <BlogList posts={posts} variant="all-blog" />
+      </div>
+    </div>
+  </div>
+</section>

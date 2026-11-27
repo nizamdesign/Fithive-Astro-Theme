@@ -1,0 +1,31 @@
+{
+  "site": {
+    "name": "Fithive",
+    "title": "Fithive - Astro fitness website template",
+    "description": "FitHive is the intuitive Astro template for fitness apps and trainers. Present your product with a bold, user-focused design and engaging animations.",
+    "lang": "en",
+    "ogImage": "/images/open-graph-image-1200x630.webp",
+    "favicon": "/images/favicon.svg",
+    "appleTouchIcon": "/images/webclip.svg",
+    "titleSeparator": " || "
+  },
+  "contactForm": {
+    "action": "",
+    "method": "post"
+  },
+  "blog": {
+    "basePath": "/blog-post",
+    "aboutPageCount": 3,
+    "relatedCount": 3
+  },
+  "footer": {
+    "designer": {
+      "label": "Glimix Studio",
+      "url": "https://glimix.studio"
+    },
+    "poweredBy": {
+      "label": "Astro",
+      "url": "https://astro.build"
+    }
+  }
+}

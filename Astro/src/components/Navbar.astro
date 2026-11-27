@@ -1,0 +1,83 @@
+---
+import menu from '../config/menu.json';
+import { currentAttrs } from '../lib/utils';
+
+const path = Astro.url.pathname;
+const { navbar } = menu;
+const home = currentAttrs('/', path);
+---
+
+<div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="navbar w-nav">
+  <div class="main-container w-container">
+    <div class="navbar-block">
+      <div class="navbar-main-content">
+        <a href="/" aria-current={home.ariaCurrent} class={`navbar-main-block w-nav-brand${home.currentClass}`}><img src="/images/Brand-Block.svg" loading="lazy" alt="Brand Block" class="navbar-main-image" /></a>
+        <nav role="navigation" class="navbar-menu-block w-nav-menu">
+          <div class="navbar-menu-content">
+            {navbar.beforeDropdown.map((link) => {
+              const c = currentAttrs(link.url, path);
+              return (
+                <a href={link.url} aria-current={c.ariaCurrent} class={`navbar-link-block w-inline-block${c.currentClass}`}>
+                  <div class="navbar-link-text">{link.name}</div>
+                </a>
+              );
+            })}
+            <div data-hover="false" data-delay="800" data-w-id="96b479f7-289e-5909-b45d-4948d8514fec" class="navbar-dropdown-block w-dropdown">
+              <div class="dropdown-toggle w-dropdown-toggle">
+                <div class="navbar-link-text">{navbar.dropdown.label}</div>
+                <div aria-label="dropdown-icon" class="drodown-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 31 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1.25 1.25L13.4132 13.4132C14.3576 14.3576 14.8299 14.8299 15.4167 14.8299C16.0035 14.8299 16.4758 14.3576 17.4201 13.4132L29.5833 1.25" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg></div>
+              </div>
+              <nav class="dropdown-menu-wrapper w-dropdown-list">
+                <div class="dropdown-menu-block">
+                  <div class="dropdown-menu-content">
+                    {navbar.dropdown.groups.map((group) => (
+                      <div class="dropdown-menu-item">
+                        <div class="dropdown-header-block">
+                          <div class="text-medium">{group.title}</div>
+                        </div>
+                        <div class="dropdown-links-wrapper">
+                          {group.links.map((link) => {
+                            const c = currentAttrs(link.url, path);
+                            return (
+                              <a href={link.url} aria-current={c.ariaCurrent} class={`dropdown-link-block w-inline-block${c.currentClass}`}>
+                                <div class="drodown-text">{link.name}</div>
+                              </a>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </nav>
+            </div>
+            {navbar.afterDropdown.map((link) => {
+              const c = currentAttrs(link.url, path);
+              return (
+                <a href={link.url} aria-current={c.ariaCurrent} class={`navbar-link-block w-inline-block${c.currentClass}`}>
+                  <div class="navbar-link-text">{link.name}</div>
+                </a>
+              );
+            })}
+          </div>
+        </nav>
+        <div class="navbar-button-s-block">
+          <div class="nav-button-block">
+            <a data-wf--cta-button--variant="navbar" href={navbar.button.url} class="primary-button w-variant-1857544f-8d68-06c5-54cc-c37371f6158a w-inline-block">
+              <div class="button-text">{navbar.button.name}</div>
+            </a>
+          </div>
+          <div class="menu-button w-nav-button">
+            <div class="menu-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 39 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 2.03711H30.5185" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+                <path d="M2 15H37" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+                <path d="M2 27.9631H30.5185" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+              </svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+---
+import BlogList from '../../blog/BlogList.astro';
+import RichText from '../../blog/RichText.astro';
+import { imageSrcset, mediaUrl, type BlogPost } from '../../../lib/strapi';
+
+interface Props {
+  post: BlogPost;
+  /** Related posts shown under "Discover More Expert Insights & Guides". */
+  posts: BlogPost[];
+}
+
+const { post, posts } = Astro.props;
+const image = post.coverImage;
+const srcset = imageSrcset(image);
+---
+
+<section class="blog-details-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="blog-details-hero-content">
+      <div class="section-header-block">
+        <div class="header-block">
+          <h1 class="display-header">{post.title}</h1>
+        </div>
+      </div>
+      <div data-w-id="b1723904-3775-5784-168c-31eadd6cc108" style="-webkit-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="blog-details-hero-image-block">{image && <img src={mediaUrl(image.url)} loading="lazy" alt={image.alternativeText || ""} width={image.width ?? undefined} height={image.height ?? undefined} sizes={srcset ? "(max-width: 767px) 100vw, (max-width: 991px) 726.625px, 939.15625px" : undefined} srcset={srcset} class="blog-details-image" />}</div>
+      <div class="blog-rich-text-block">
+        <div data-w-id="c66fa31f-2ff8-e40e-a072-7d0f67c95341" style="-webkit-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="blog-rich-text w-richtext"><RichText nodes={post.content ?? []} /></div>
+      </div>
+      <div class="additional-blogs">
+        <div class="section-header-block flex-verticle-center">
+          <div class="header-block width-850px">
+            <h2 class="section-header">Discover More Expert Insights &amp; Guides</h2>
+          </div>
+        </div>
+        <BlogList posts={posts} />
+      </div>
+    </div>
+  </div>
+</section>

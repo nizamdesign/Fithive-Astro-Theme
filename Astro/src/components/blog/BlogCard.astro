@@ -1,0 +1,31 @@
+---
+import config from '../../config/config.json';
+import { imageSrcset, mediaUrl, postUrl, type BlogPost } from '../../lib/strapi';
+
+interface Props {
+  post: BlogPost;
+  /** Class of the list item wrapper; differs between the Blog page and the other lists. */
+  itemClass: string;
+}
+
+const { post, itemClass } = Astro.props;
+const href = postUrl(config.blog.basePath, post.slug);
+const image = post.coverImage;
+const srcset = imageSrcset(image);
+---
+
+<div role="listitem" class={`${itemClass} w-dyn-item`}>
+  <div class="blog-card-block">
+    <div class="blog-card-content">
+      <div class="blog-main">
+        <a href={href} class="blog-image-block w-inline-block">{image && <img src={mediaUrl(image.url)} loading="lazy" alt={image.alternativeText || post.title} width={image.width ?? undefined} height={image.height ?? undefined} sizes={srcset ? '(max-width: 767px) 100vw, (max-width: 991px) 726.625px, 939.15625px' : undefined} srcset={srcset} class="blog-image" />}</a>
+        <div class="blog-text-content">
+          <div class="text-medium weight-normal">{post.title}</div>
+        </div>
+      </div>
+      <a href={href} class="blog-link-block w-inline-block" aria-label={`Read more: ${post.title}`}>
+        <div class="link-text">READ MORE</div>
+      </a>
+    </div>
+  </div>
+</div>

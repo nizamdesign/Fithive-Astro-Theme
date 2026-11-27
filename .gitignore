@@ -1,0 +1,11 @@
+# Source material used for the conversion (not part of the theme)
+/Template/
+/CMS/
+/SKILL.md
+
+# Local agent notes from the Astro starter
+/Astro/AGENTS.md
+
+# OS / editor
+.DS_Store
+.vercel

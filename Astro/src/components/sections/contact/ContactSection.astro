@@ -1,0 +1,49 @@
+---
+import config from '../../../config/config.json';
+
+// Set contactForm.action in src/config/config.json to a form endpoint
+// (Formspree, Basin, your own API...). With an action set the form posts
+// there directly; the success/error states below are the template's own.
+const action = config.contactForm.action || undefined;
+const method = action ? config.contactForm.method : 'get';
+---
+
+<section class="contact-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="contact-content-block">
+      <div class="section-header-block flex-verticle-center">
+        <div class="header-block width-1180px">
+          <h1 class="display-header">Let’s make it happen Contact us.</h1>
+        </div>
+      </div>
+      <div class="main-contact">
+        <div data-w-id="7a820bf7-35d8-436a-b246-f463614ca809" style="-webkit-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="contact-image-block"><img class="contact-image" src="/images/Contact-Main-Image.webp" alt="Contact Main Image" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1.2, 1.2, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1.2, 1.2, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1.2, 1.2, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1.2, 1.2, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" sizes="(max-width: 767px) 100vw, (max-width: 991px) 727.984375px, 840px" data-w-id="94cd7263-5125-59f8-cd1e-29fc1dcfad7d" loading="lazy" srcset="/images/Frame-1430104877-1-p-500.webp 500w, /images/Frame-1430104877-1-p-800.webp 800w, /images/Contact-Main-Image.webp 840w"></div>
+        <div data-w-id="b068088e-7100-2925-9da5-58af11568bb6" style="-webkit-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="contact-form-block w-form">
+          <form id="email-form" name="email-form" data-name="Email Form" action={action} method={method} class="contact-form" data-wf-page-id="68cf645b7a01ccd3f4115830" data-wf-element-id="b068088e-7100-2925-9da5-58af11568bb7">
+            <div class="contact-form-content">
+              <div class="contact-field-wrapper">
+                <div class="contact-form-field-block"><label for="Name" class="contact-field-label">First Name</label><input class="contact-text-field w-input" maxlength="256" name="Name" data-name="Name" placeholder="Adam" type="text" id="Name" required=""></div>
+                <div class="contact-form-field-block"><label for="Name-2" class="contact-field-label">First Name</label><input class="contact-text-field w-input" maxlength="256" name="Name" data-name="Name" placeholder="Smith" type="text" id="Name-2" required=""></div>
+              </div>
+              <div class="contact-field-wrapper">
+                <div class="contact-form-field-block"><label for="email" class="contact-field-label">Email Address</label><input class="contact-text-field w-input" maxlength="256" name="email" data-name="Email" placeholder="youremail@gmail.com" type="email" id="email" required=""></div>
+              </div>
+              <div class="contact-field-wrapper">
+                <div class="contact-form-field-block"><label for="Number" class="contact-field-label">Phone Number</label><input class="contact-text-field w-input" maxlength="256" name="Number" data-name="Number" placeholder="0123456789" type="tel" id="Number" required=""></div>
+              </div>
+              <div class="contact-field-wrapper">
+                <div class="contact-form-field-block"><label for="field" class="contact-field-label">Message</label><textarea required="" placeholder="Write your message" maxlength="5000" id="field" name="field" data-name="Field" class="message-text-field w-input"></textarea></div>
+              </div><input type="submit" data-wait="Please wait..." class="form-button w-button" value="Submit">
+            </div>
+          </form>
+          <div class="succes-message w-form-done">
+            <div>Thank you! Your submission has been received!</div>
+          </div>
+          <div class="error-message w-form-fail">
+            <div>Oops! Something went wrong while submitting the form.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

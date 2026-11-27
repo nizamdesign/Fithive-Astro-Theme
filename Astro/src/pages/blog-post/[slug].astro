@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogDetailsSection from '../../components/sections/blog-post/BlogDetailsSection.astro';
+import config from '../../config/config.json';
+import { getAllBlogPostsWithContent, mediaUrl, type BlogPost } from '../../lib/strapi';
+
+export async function getStaticPaths() {
+  const posts = await getAllBlogPostsWithContent();
+  return posts.map((post) => {
+    const related = posts.filter((p) => p.slug !== post.slug).slice(0, config.blog.relatedCount);
+    return { params: { slug: post.slug }, props: { post, related } };
+  });
+}
+
+interface Props {
+  post: BlogPost;
+  related: BlogPost[];
+}
+
+const { post, related } = Astro.props;
+---
+
+<BaseLayout
+  title={post.title}
+  description={post.metaDescription ?? undefined}
+  image={post.coverImage ? mediaUrl(post.coverImage.url) : undefined}
+  type="article"
+  pageId="68d09a2e206b13edf148b8d1"
+>
+  <div class="navbar-spacer"></div>
+  <div class="main">
+    <BlogDetailsSection post={post} posts={related} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,63 @@
+---
+import menu from '../config/menu.json';
+import config from '../config/config.json';
+import { currentAttrs } from '../lib/utils';
+
+const path = Astro.url.pathname;
+const { footer } = menu;
+const { designer, poweredBy } = config.footer;
+---
+
+<section class="footer">
+  <div class="footer-glow right">
+    <div class="bg-glow right"><img src="/images/Glow-2.svg" loading="lazy" alt="Glow 2" class="glow" /></div>
+  </div>
+  <div class="footer-bg"></div>
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="footer-content-block">
+      <div class="footer-top-content flex-verticle-center">
+        <div class="header-block width-578px">
+          <h2 class="section-header">{footer.cta.title}</h2>
+        </div>
+        <div data-w-id="c8b56da5-a27c-84a8-c4cd-14f536073799" class="summery-block width-744px top-16px">
+          <p class="body-text-default">{footer.cta.text}</p>
+        </div>
+        <div data-w-id="c8b56da5-a27c-84a8-c4cd-14f53607379c" class="button-block top-40px">
+          <a data-wf--cta-button--variant="base" href={footer.cta.button.url} class="primary-button w-inline-block">
+            <div class="button-text">{footer.cta.button.name}</div>
+          </a>
+        </div>
+      </div>
+      <div class="footer-main-content">
+        <div data-w-id="c8b56da5-a27c-84a8-c4cd-14f5360737a1" class="footer-links-content">
+          {footer.main.map((link) => {
+            const c = currentAttrs(link.url, path);
+            return (
+              <a href={link.url} aria-current={c.ariaCurrent} class={`footer-link-block w-inline-block${c.currentClass}`}>
+                <div class="footer-link-text">{link.name}</div>
+              </a>
+            );
+          })}
+        </div>
+        <div data-w-id="c8b56da5-a27c-84a8-c4cd-14f5360737b1" class="footer-brand-block"><img src="/images/FitHive.svg" loading="lazy" alt="FitHive" class="footer-image" /></div>
+      </div>
+      <div data-w-id="c8b56da5-a27c-84a8-c4cd-14f5360737b3" class="footer-bottom-content">
+        <div class="body-text-default">Design by <a href={designer.url} target="_blank" rel="noopener" class="link-span"><span class="link-span">{designer.label}</span></a> - Powered by <a href={poweredBy.url} target="_blank" rel="noopener" class="link-span">{poweredBy.label}</a>
+        </div>
+        <div class="footer-links-content bottom">
+          {footer.bottom.map((link) => {
+            const c = currentAttrs(link.url, path);
+            return (
+              <a href={link.url} aria-current={c.ariaCurrent} class={`footer-link-block w-inline-block${c.currentClass}`}>
+                <div class="footer-link-text">{link.name}</div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-glow left">
+    <div class="bg-glow"><img src="/images/Glow-1.svg" loading="lazy" alt="Glow 1" class="glow" /></div>
+  </div>
+</section>

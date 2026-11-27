@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AboutHeroSection from '../components/sections/about/AboutHeroSection.astro';
+import MarqueeBlock from '../components/sections/shared/MarqueeBlock.astro';
+import OurGoalsSection from '../components/sections/about/OurGoalsSection.astro';
+import OurValuesSection from '../components/sections/about/OurValuesSection.astro';
+import BlogSection from '../components/sections/about/BlogSection.astro';
+import FaqSection from '../components/sections/shared/FaqSection.astro';
+import config from '../config/config.json';
+import { getBlogPosts } from '../lib/strapi';
+
+const posts = await getBlogPosts({ limit: config.blog.aboutPageCount });
+---
+
+<BaseLayout title="About" pageId="68cf64322cc920de7372b8f3">
+  <div class="navbar-spacer"></div>
+  <div class="main">
+    <AboutHeroSection />
+    <MarqueeBlock />
+    <OurGoalsSection />
+    <OurValuesSection />
+    <BlogSection posts={posts} />
+    <FaqSection />
+  </div>
+</BaseLayout>

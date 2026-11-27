@@ -1,0 +1,58 @@
+{
+  "navbar": {
+    "beforeDropdown": [
+      { "name": "Home", "url": "/" },
+      { "name": "About", "url": "/about" },
+      { "name": "Feature", "url": "/feature" }
+    ],
+    "dropdown": {
+      "label": "Page",
+      "groups": [
+        {
+          "title": "Pages",
+          "links": [
+            { "name": "Home", "url": "/" },
+            { "name": "About us", "url": "/about" },
+            { "name": "Feature", "url": "/feature" },
+            { "name": "Pricing", "url": "/pricing" },
+            { "name": "Blog", "url": "/blog" },
+            { "name": "Blog Details", "url": "/blog-post/5-easy-ways-to-stay-consistent-with-your-workouts" }
+          ]
+        },
+        {
+          "title": "Utility",
+          "links": [
+            { "name": "License", "url": "/license" },
+            { "name": "Changelog", "url": "/changelog" },
+            { "name": "Style Guide", "url": "/style-guide" },
+            { "name": "404", "url": "/404" },
+            { "name": "401", "url": "/401" }
+          ]
+        }
+      ]
+    },
+    "afterDropdown": [
+      { "name": "Pricing", "url": "/pricing" }
+    ],
+    "button": { "name": "Contact", "url": "/contact" }
+  },
+  "footer": {
+    "cta": {
+      "title": "Meet Your New Fitness Family",
+      "text": "Get moving with FitHive! Whether you're running, cycling, or just taking steps toward a healthier lifestyle, FitHive is your perfect fitness companion.",
+      "button": { "name": "Join Fithive Today", "url": "/contact" }
+    },
+    "main": [
+      { "name": "Home", "url": "/" },
+      { "name": "About", "url": "/about" },
+      { "name": "Feature", "url": "/feature" },
+      { "name": "Pricing", "url": "/pricing" },
+      { "name": "Blog", "url": "/blog" }
+    ],
+    "bottom": [
+      { "name": "Licenses", "url": "/license" },
+      { "name": "Changelog", "url": "/changelog" },
+      { "name": "Style guide", "url": "/style-guide" }
+    ]
+  }
+}

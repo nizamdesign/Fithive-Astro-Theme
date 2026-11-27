@@ -1,0 +1,33 @@
+---
+import BlogList from '../../blog/BlogList.astro';
+import type { BlogPost } from '../../../lib/strapi';
+
+interface Props {
+  posts: BlogPost[];
+}
+
+const { posts } = Astro.props;
+---
+
+<section class="blog-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="blog-content-block">
+      <div class="section-header-block flex-horizontal">
+        <div class="hero-flex-content width-680px">
+          <div class="header-block">
+            <h2 class="section-header">Latest Buzz from the Hive</h2>
+          </div>
+          <div data-w-id="1d40f4a8-eeaf-60cd-8433-5cbc215f5b09" style="-webkit-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="summery-block top-16px">
+            <p class="body-text-default">Stay inspired with expert advice, fitness trends, and real stories from the FitHive community.</p>
+          </div>
+        </div>
+        <div class="button-block">
+          <a data-wf--cta-button--variant="secondary" href="/blog" class="primary-button w-variant-68a1522e-d333-7913-cb15-5c12972f0697 w-inline-block">
+            <div class="button-text">SEE ALL</div>
+          </a>
+        </div>
+      </div>
+      <BlogList posts={posts} />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogMainSection from '../components/sections/blog/BlogMainSection.astro';
+import { getBlogPosts } from '../lib/strapi';
+
+const posts = await getBlogPosts();
+---
+
+<BaseLayout title="Blog" pageId="68cf6451a867952e9647775c">
+  <div class="navbar-spacer"></div>
+  <div class="main">
+    <BlogMainSection posts={posts} />
+  </div>
+</BaseLayout>

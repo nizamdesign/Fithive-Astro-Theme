@@ -1,0 +1,22 @@
+<svg width="1382" height="1344" viewBox="0 0 1382 1344" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g opacity="0.7">
+<g filter="url(#filter0_f_530_31)">
+<ellipse cx="690.997" cy="671.83" rx="190.997" ry="171.83" transform="rotate(180 690.997 671.83)" fill="#E7FE55"/>
+</g>
+<g filter="url(#filter1_f_530_31)">
+<ellipse cx="690.996" cy="654.773" rx="145.039" ry="125.017" transform="rotate(180 690.996 654.773)" fill="#F9FED8"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_530_31" x="0" y="-5.96046e-06" width="1381.99" height="1343.66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="250" result="effect1_foregroundBlur_530_31"/>
+</filter>
+<filter id="filter1_f_530_31" x="245.957" y="229.757" width="890.079" height="850.033" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="150" result="effect1_foregroundBlur_530_31"/>
+</filter>
+</defs>
+</svg>
